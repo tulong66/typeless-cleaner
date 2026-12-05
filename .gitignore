@@ -1,0 +1,15 @@
+# Backups created by the script
+typeless-backup-*/
+
+# Logs
+*.log
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
