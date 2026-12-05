@@ -173,7 +173,7 @@ A different Typeless version may store data elsewhere. Open an issue with your W
 |-----------|-----------|
 | Windows | 10 / 11 |
 | PowerShell | Windows PowerShell 5.1+ |
-| Typeless for Windows | 2.x (tested with 2.14.0) |
+| Typeless for Windows | Written against the 2.14.0 layout; other versions untested |
 
 Newer Typeless versions may change storage paths. Run the dry run first and compare the inventory.
 
@@ -270,7 +270,7 @@ WSL 下用 `./clean-typeless.sh`，参数相同。
 
 ### 支持范围与退出码
 
-- Windows 10/11，Windows PowerShell 5.1+，Typeless for Windows 2.x（已在 2.14.0 测试）。
+- Windows 10/11，Windows PowerShell 5.1+，Typeless for Windows（按 2.14.0 的目录结构编写，其他版本未测试）。
 - 退出码 `0`：无残留或清理成功；`1`：仍有项目未清理掉。
 
 ### 安全提示
