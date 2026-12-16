@@ -23,5 +23,17 @@ if ! command -v wslpath >/dev/null 2>&1; then
   exit 1
 fi
 
+# Auto-refresh stale WSL_INTEROP socket (common in long-lived tmux/Herdr panes).
+if command -v cmd.exe >/dev/null 2>&1; then
+  if ! timeout 3 cmd.exe /c exit 0 >/dev/null 2>&1 </dev/null; then
+    for sock in $(ls -t /run/WSL/*_interop 2>/dev/null); do
+      if timeout 3 env WSL_INTEROP="$sock" cmd.exe /c exit 0 >/dev/null 2>&1 </dev/null; then
+        export WSL_INTEROP="$sock"
+        break
+      fi
+    done
+  fi
+fi
+
 win_ps1="$(wslpath -w "$ps1")"
-exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$win_ps1" "$@"
+exec powershell.exe -NoProfile -NonInteractive -InputFormat None -ExecutionPolicy Bypass -File "$win_ps1" "$@" </dev/null
